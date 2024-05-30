@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+//Conexion  para hacer los controlller
 builder.Services.AddDbContext<AgendaContext>(options =>
         options.UseSqlServer(builder.Configuration.GetConnectionString("conexion")));
 
