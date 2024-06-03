@@ -12,13 +12,20 @@
     <style>
         body {
             font-family: 'Arial', sans-serif;
-            background-color: #f8f9fa;
+            background: url('/images/clientes.gif') no-repeat center center fixed; /* Ruta de la imagen de fondo */
+            background-size: cover; /* Hace que la imagen cubra todo el fondo */
             color: #343a40;
             padding-top: 5px; /* Ajuste para evitar que la barra de navegación cubra el contenido */
         }
 
-        .main-header {
+        .overlay {
+            background-color: rgba(255, 255, 255, 0.8); /* Fondo semi-transparente para mejorar la legibilidad */
             padding: 100px 0;
+            text-align: center;
+        }
+
+        .main-header {
+            padding: 50px 0;
             text-align: center;
         }
 
@@ -57,12 +64,14 @@
     </style>
 </head>
 <body>
-    <header class="main-header">
-        <h1>Bienvenido a Nuestra App de Clientes</h1>
-    </header>
-    <div class="container welcome-message">
-        <h2>¡Hola, Usuario!</h2>
-        <p>Nos complace darle la bienvenida a nuestra aplicación. Estamos comprometidos en proporcionarle una experiencia excepcional.</p>
+    <div class="overlay">
+        <header class="main-header">
+            <h1>Bienvenido a Nuestra App de Clientes</h1>
+        </header>
+        <div class="container welcome-message">
+            <h2>¡Hola, Usuario!</h2>
+            <p>Nos complace darle la bienvenida a nuestra aplicación. Estamos comprometidos en proporcionarle una experiencia excepcional.</p>
+        </div>
     </div>
     <footer class="footer">
         <p>&copy; 2024 S.A Tecnología. Todos los derechos reservados.</p>

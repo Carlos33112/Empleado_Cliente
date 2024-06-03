@@ -19,13 +19,22 @@ namespace Proyecto_Cliente.Controllers
         }
 
         // GET: Empleados
-        public async Task<IActionResult> Index()
+
+        public IActionResult Index(string searchString)
         {
-            return View(await _context.Empleados.ToListAsync());
+            var empleados = from e in _context.Empleados
+                            select e;
+
+            if (!String.IsNullOrEmpty(searchString))
+            {
+                empleados = empleados.Where(s => s.Nombre.Contains(searchString) || s.PrimerApellido.Contains(searchString));
+            }
+
+            return View(empleados.ToList());
         }
 
-        // GET: Empleados/Details/5
-        public async Task<IActionResult> Details(int? id)
+            // GET: Empleados/Details/5
+            public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
             {
@@ -152,5 +161,6 @@ namespace Proyecto_Cliente.Controllers
         {
             return _context.Empleados.Any(e => e.Id == id);
         }
+
     }
 }
