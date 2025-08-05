@@ -1,11 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Proyecto_Cliente.Models;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Proyecto_Cliente.Controllers
 {
@@ -13,28 +11,20 @@ namespace Proyecto_Cliente.Controllers
     {
         private readonly AgendaContext _context;
 
+        // Constructor para inyectar el contexto de base de datos
         public EmpleadosController(AgendaContext context)
         {
             _context = context;
         }
 
         // GET: Empleados
-
-        public IActionResult Index(string searchString)
+        public IActionResult Index()
         {
-            var empleados = from e in _context.Empleados
-                            select e;
-
-            if (!String.IsNullOrEmpty(searchString))
-            {
-                empleados = empleados.Where(s => s.Nombre.Contains(searchString) || s.PrimerApellido.Contains(searchString));
-            }
-
-            return View(empleados.ToList());
+            var empleados = _context.Empleados.ToList();
+            return View(empleados);
         }
 
-            // GET: Empleados/Details/5
-            public async Task<IActionResult> Details(int? id)
+        public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
             {
@@ -54,90 +44,62 @@ namespace Proyecto_Cliente.Controllers
         // GET: Empleados/Create
         public IActionResult Create()
         {
+            // Ya no se cargan listas aquí porque están hardcodeadas en la vista
             return View();
         }
 
         // POST: Empleados/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Cedula,Nombre,PrimerApellido,SegundoApellido,FechaNacimiento,Departamento,Municipio,Direccion,Telefono,Celular,Correo,FechaIngreso,Profesion,Puesto,Salario")] Empleado empleado)
+        public IActionResult Create(Empleado empleado)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(empleado);
-                await _context.SaveChangesAsync();
+                _context.Empleados.Add(empleado);
+                _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
+
+            // No hace falta recargar listas aquí
             return View(empleado);
         }
 
         // GET: Empleados/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        public IActionResult Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
-            var empleado = await _context.Empleados.FindAsync(id);
-            if (empleado == null)
-            {
-                return NotFound();
-            }
+            var empleado = _context.Empleados.Find(id);
+            if (empleado == null) return NotFound();
+
+            // Ya no cargamos listas
             return View(empleado);
         }
 
         // POST: Empleados/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Cedula,Nombre,PrimerApellido,SegundoApellido,FechaNacimiento,Departamento,Municipio,Direccion,Telefono,Celular,Correo,FechaIngreso,Profesion,Puesto,Salario")] Empleado empleado)
+        public IActionResult Edit(int id, Empleado empleado)
         {
-            if (id != empleado.Id)
-            {
-                return NotFound();
-            }
+            if (id != empleado.Id) return NotFound();
 
             if (ModelState.IsValid)
             {
-                try
-                {
-                    _context.Update(empleado);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!EmpleadoExists(empleado.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
+                _context.Empleados.Update(empleado);
+                _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
+
             return View(empleado);
         }
 
         // GET: Empleados/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public IActionResult Delete(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
-            var empleado = await _context.Empleados
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (empleado == null)
-            {
-                return NotFound();
-            }
+            var empleado = _context.Empleados.Find(id);
+            if (empleado == null) return NotFound();
 
             return View(empleado);
         }
@@ -145,22 +107,15 @@ namespace Proyecto_Cliente.Controllers
         // POST: Empleados/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public IActionResult DeleteConfirmed(int id)
         {
-            var empleado = await _context.Empleados.FindAsync(id);
+            var empleado = _context.Empleados.Find(id);
             if (empleado != null)
             {
                 _context.Empleados.Remove(empleado);
+                _context.SaveChanges();
             }
-
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-
-        private bool EmpleadoExists(int id)
-        {
-            return _context.Empleados.Any(e => e.Id == id);
-        }
-
     }
 }

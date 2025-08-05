@@ -3,25 +3,25 @@ using System.Collections.Generic;
 
 namespace Proyecto_Cliente.Models;
 
-public  class Empleado
+public partial class Empleado
 {
     public int Id { get; set; }
 
-    public string? Cedula { get; set; }
+    public string? Cedula { get; set; } = null!;
 
-    public string? Nombre { get; set; } 
+    public string? Nombre { get; set; } = null!;
 
-    public string? PrimerApellido { get; set; } 
+    public string? PrimerApellido { get; set; } = null!;
 
-    public string? SegundoApellido { get; set; } 
+    public string? SegundoApellido { get; set; } = null!;
 
-    public string? FechaNacimiento { get; set; } 
+    public string? FechaNacimiento { get; set; } = null!;
 
-    public string? Departamento { get; set; } 
+    public string? Departamento { get; set; } = null!;
 
-    public string? Municipio { get; set; } 
+    public string? Municipio { get; set; } = null!;
 
-    public string? Direccion { get; set; } 
+    public string? Direccion { get; set; } = null!;
 
     public string? Telefono { get; set; }
 
